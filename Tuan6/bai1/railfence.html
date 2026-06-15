@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rail Fence Cipher UI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; padding-top: 50px; }
+        .card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-primary { background-color: #005088; border: none; }
+        .btn-primary:hover { background-color: #003d66; }
+        .result-box { background: #e9ecef; padding: 15px; border-radius: 10px; min-height: 50px; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h2 class="text-center mb-4" style="color: #005088;">Rail Fence Cipher</h2>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Dữ liệu đầu vào (Text):</label>
+                        <textarea id="input_text" class="form-control" rows="3" placeholder="Nhập văn bản cần xử lý..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Số hàng (Key/Rails):</label>
+                        <input type="number" id="key" class="form-control" value="3" min="2">
+                    </div>
+
+                    <div class="d-flex gap-2 mb-4">
+                        <button onclick="handleProcess('encrypt')" class="btn btn-primary flex-grow-1">Mã hóa</button>
+                        <button onclick="handleProcess('decrypt')" class="btn btn-success flex-grow-1">Giải mã</button>
+                    </div>
+
+                    <h5 class="form-label">Kết quả:</h5>
+                    <div id="result_text" class="result-box">Chưa có dữ liệu...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function handleProcess(action) {
+            const text = document.getElementById('input_text').value;
+            const key = document.getElementById('key').value;
+            const resultDiv = document.getElementById('result_text');
+
+            if (!text) {
+                alert("Vui lòng nhập văn bản!");
+                return;
+            }
+
+            // Đường dẫn API khớp với api.py của bạn
+            const url = `http://127.0.0.1:5000/api/railfence/${action}`;
+            
+            // Chuẩn bị dữ liệu để gửi lên Server
+            const payload = action === 'encrypt' ? 
+                { plain_text: text, key: key } : 
+                { cipher_text: text, key: key };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                
+                if (action === 'encrypt') {
+                    resultDiv.innerText = data.encrypted_text;
+                } else {
+                    resultDiv.innerText = data.decrypted_text;
+                }
+            } catch (error) {
+                console.error("Lỗi:", error);
+                resultDiv.innerText = "Lỗi: Không thể kết nối đến Server Flask!";
+                resultDiv.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

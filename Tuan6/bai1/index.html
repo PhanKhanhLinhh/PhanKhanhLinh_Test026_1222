@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Rail Fence Cipher</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Rail Fence Cipher</h2>
+    <textarea id="text" placeholder="Nhập văn bản..."></textarea>
+    <input type="number" id="rails" placeholder="Số hàng (rails)" value="2">
+    <br><br>
+    <button onclick="encrypt()">Mã hóa</button>
+    <button onclick="decrypt()">Giải mã</button>
+    <h3>Kết quả:</h3>
+    <p id="result"></p>
+
+    <script>
+        function encrypt() {
+            const text = document.getElementById('text').value;
+            const rails = parseInt(document.getElementById('rails').value);
+            // Thêm logic mã hóa Rail Fence ở đây
+            document.getElementById('result').innerText = "Đã mã hóa (Ví dụ)";
+        }
+        function decrypt() {
+            document.getElementById('result').innerText = "Đã giải mã (Ví dụ)";
+        }
+    </script>
+</body>
+</html>
